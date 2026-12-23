@@ -47,27 +47,6 @@ TR4W uses a **two-layer architecture**:
 
 This design preserves battle-tested contest logic while enabling modern features.
 
-### No Traditional Framework
-- **Direct Win32 API** - No VCL (Visual Component Library) framework
-- **Event-driven** message loop architecture
-- Heavy use of **global variables** for state management
-- Pascal **records** instead of classes for data structures
-- Manual memory and resource management
-
-### Key Entry Points
-
-**tr4w.dpr** (Main program, 865 lines)
-- Program entry point with main message loop (lines 658-856)
-- Window procedure `WindowProc()` (lines 136-295)
-- Initialization of all subsystems
-- Message dispatching and event handling
-
-**MainUnit.pas** (Core application controller)
-- Main window creation and management
-- Keyboard/mouse input processing
-- UI updates and display coordination
-- Integration point between trdos and modern features
-
 ### Debugging
 
 **Enable debug logging:**
