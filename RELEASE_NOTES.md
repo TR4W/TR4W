@@ -36,6 +36,24 @@ _Nothing yet._
 
 ---
 
+## 4.153.x — December 2026
+
+### 4.153.2 (2026-12-22) — NY4I
+
+#### Contest Exchange
+
+- **Croatian DX Contest (9A DX) now accepts ITU zones above 40.** Stations in places such as Hawaii (ITU zone 61) were rejected because the contest was treating the zone as a CQ zone. Reported by N4AF.
+
+#### Band Map
+
+- **Tuning across a band map spot loads its call again.** With `BAND MAP CALL WINDOW ENABLE` on, the call fills in when your radio is within `BAND MAP GUARD BAND` Hz of a spot. A missing default left that setting at 0 unless you had set it yourself, so nothing loaded. It now defaults to 200 Hz. If you set your own value, nothing changes for you.
+
+#### Super Check Partial
+
+- **Refreshed the callsign database.**
+
+---
+
 ## 4.153.x — November 2026
 
 ### 4.153.1 (2026-11-12) — NY4I

@@ -35,6 +35,24 @@ _Nothing yet._
 
 ---
 
+## 4.153.x — December 2026
+
+### 4.153.2 (2026-12-22) — NY4I
+
+#### CROATIAN zone mode (`tr4w/src/VC.pas`)
+
+- **ITU zones above 40 now accepted in CROATIAN**: the `ContestsBooleanArray` row for CROATIAN carried `ciCQZoneMode1` while its `ContestsArray` row uses `ZnM: ITUZones`. `FCONTEST.PAS` sets `CTY.ctyZoneMode` from that bit, and `ProcessRSTAndZoneExchange` (`LOGSTUFF.PAS`) rejects a 2-digit zone above 40 in CQ mode, so a KH6 (ITU 61) exchange was refused. Changed the row to `ciCQZoneMode0`. The flip to CQ mode came in with 4.140.1 (issue #805, mixed-mode support); the `ciQM1 + ciMB1 + ciMM1` flags from that change are unchanged. Reported by N4AF.
+
+#### Band map call window (`tr4w/src/trdos/LOGWIND.PAS`)
+
+- **Restored the `BandMapGuardBand` default of 200**: commit `34786c38` (4.126.1) changed the declaration to `integer; // = 200;`, so the variable was 0 unless `BAND MAP GUARD BAND` was set in the config. `TSpotsList.DisplayCallsignOnThisFreq` (`uSpots.pas`) tests `a < BandMapGuardBand`, which can never be true with 0, so tuning across a spot did not load its call into the call window. Clicking a spot was unaffected because it calls `PutCallToCallWindow` directly. Declaration is now `integer = 200;`, matching the help text default.
+
+#### Data refresh (`tr4w/target/TRMASTER.DTA`)
+
+- **Regenerated `TRMASTER.DTA`** with the d12 builder (67,222 unique calls, 280,411 records; codec round-trip self-test passed).
+
+---
+
 ## 4.153.x — November 2026
 
 ### 4.153.1 (2026-11-12) — NY4I
